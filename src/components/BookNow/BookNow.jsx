@@ -15,7 +15,10 @@ const BookNow = ({ tourDetails }) => {
 
   useEffect(() => {
     const fetchMyBookings = async () => {
-      if (!user || !tourId) return; // If user or tourId is not available, exit early
+      if (!user || !tourId) {
+        setIsLoading(false);
+        return; // Exit early if user or tourId is not available
+      }
       setIsLoading(true);
       try {
         const response = await getMyBookings();
