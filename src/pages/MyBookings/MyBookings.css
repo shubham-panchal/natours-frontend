@@ -1,0 +1,10 @@
+.bookings-empty {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 4rem 3rem;
+  text-align: center;
+  background-color: #fff;
+  border-top: 0.4rem solid #55c57a;
+  border-radius: 3px;
+  box-shadow: 0 2.5rem 8rem 2rem rgba(0, 0, 0, 0.07);
+}

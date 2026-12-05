@@ -1,4 +1,4 @@
-import { Routes, Route, Link } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import NotFound from "./pages/NotFound/NotFound";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
@@ -7,11 +7,11 @@ import Account from "./pages/Account/Account";
 import Overview from "./pages/Overview/Overview";
 import TourDetails from "./pages/TourDetails/TourDetails";
 import ProfileSettings from "./components/ProfileSettings/ProfileSettings";
-import MyTours from "./components/MyBookings/MyBookings";
 import MyReviews from "./components/MyReviews/MyReviews";
 import Billing from "./components/Billing/Billing";
 import { ToastContainer } from "react-toastify";
 import MyBookings from "./pages/MyBookings/MyBookings";
+import Signup from "./pages/Signup/Signup";
 
 function App() {
   return (
@@ -20,10 +20,10 @@ function App() {
       <Routes>
         <Route path="/" element={<Overview />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
         <Route path="/account/" element={<Account />}>
           <Route index element={<ProfileSettings />} />
           <Route path="settings" element={<ProfileSettings />} />
-          <Route path="bookings" element={<MyTours />} />
           <Route path="reviews" element={<MyReviews />} />
           <Route path="billing" element={<Billing />} />
         </Route>

@@ -36,6 +36,39 @@
   margin: 0 auto;
   padding: 0 8rem;
 }
+.account-placeholder {
+  margin: 0 4rem;
+  padding: 5rem 3rem;
+  text-align: center;
+  background-color: #f7f7f7;
+  border-left: 0.4rem solid #55c57a;
+  border-radius: 3px;
+}
+.account-placeholder__icon {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 1.5rem;
+  fill: #55c57a;
+}
+.account-placeholder__title {
+  display: block;
+  margin-bottom: 1.5rem;
+}
+.account-placeholder__message {
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+.account-placeholder__status {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.5rem 1.5rem;
+  color: #28b487;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 1px solid #55c57a;
+  border-radius: 10rem;
+}
 
 @media only screen and (max-width: 62.5em) {
   .user-view {
@@ -59,6 +92,10 @@
   .user-view__form-container {
     padding: 0 4rem;
   }
+
+  .account-placeholder {
+    margin: 0 3rem;
+  }
 }
 
 @media only screen and (max-width: 37.5em) {
@@ -68,5 +105,10 @@
 
   .user-view__form-container {
     padding: 0 2rem;
+  }
+
+  .account-placeholder {
+    margin: 0 2rem;
+    padding: 4rem 2rem;
   }
 }

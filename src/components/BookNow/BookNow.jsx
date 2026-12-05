@@ -1,14 +1,37 @@
 import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { getMyBookings } from "../../services/bookingService";
 
 const BookNow = ({ tourDetails }) => {
   const tourId = tourDetails?._id;
   const { user } = useAuth();
   const navigate = useNavigate();
+  const [isTourBooked, setIsTourBooked] = useState(false);
   const [isBooking, setIsBooking] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchMyBookings = async () => {
+      if (!user || !tourId) return; // If user or tourId is not available, exit early
+      setIsLoading(true);
+      try {
+        const response = await getMyBookings();
+        const bookedTours = response?.data || [];
+        const isBooked = bookedTours.some((booking) => booking._id === tourId);
+        setIsTourBooked(isBooked);
+      } catch (error) {
+        console.log(error, error?.response);
+        setIsTourBooked(false);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchMyBookings();
+  }, [user, tourId]);
 
   const handleBookTour = async () => {
     if (!user) {
@@ -66,17 +89,19 @@ const BookNow = ({ tourDetails }) => {
             {tourDetails?.duration} days. 1 adventure. Infinite memories. Make
             it yours today!
           </p>
-          <button
-            className="btn btn--green span-all-rows"
-            onClick={handleBookTour}
-            disabled={isBooking}
-          >
-            {isBooking
-              ? "Redirecting to checkout..."
-              : user
-                ? "Book tour now!"
-                : "Log in to book tour"}
-          </button>
+          {!isTourBooked && !isLoading && (
+            <button
+              className="btn btn--green span-all-rows"
+              onClick={handleBookTour}
+              disabled={isBooking}
+            >
+              {isBooking
+                ? "Redirecting to checkout..."
+                : user
+                  ? "Book tour now!"
+                  : "Log in to book tour"}
+            </button>
+          )}
         </div>
       </div>
     </section>

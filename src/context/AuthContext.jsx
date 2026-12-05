@@ -3,6 +3,7 @@ import {
   callCurrentUser,
   callLogin,
   callLogout,
+  callSignup,
 } from "../services/authService";
 
 const AuthContext = createContext();
@@ -37,6 +38,17 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const signup = async (payload) => {
+    try {
+      setLoading(true);
+      const user = await callSignup(payload);
+      setUser(user);
+      return user;
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const logout = async () => {
     // Api endpoint to be implemented in backend for logging out the user
     try {
@@ -48,7 +60,9 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, setUser }}>
+    <AuthContext.Provider
+      value={{ user, loading, login, signup, logout, setUser }}
+    >
       {children}
     </AuthContext.Provider>
   );

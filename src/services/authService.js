@@ -6,7 +6,7 @@ export const callSignup = async (payload) => {
     withCredentials: true,
   });
 
-  return response?.data?.data;
+  return response?.data?.data?.user;
 };
 
 export const callLogin = async (payload) => {
